@@ -21,7 +21,10 @@ if { [info exists ::env(OVERRIDE_SUBMODULE_LOCKS)] != 1 || $::env(OVERRIDE_SUBMO
 loadSource -lib clink_gateway_fw_lib -dir "$::DIR_PATH/rtl"
 
 # Load local source Code
-loadConstraints -dir "$::DIR_PATH/xdc"
+#loadConstraints -dir "$::DIR_PATH/xdc"
+# reorder constraints
+loadConstraints -path "$::DIR_PATH/xdc/ClinkGateway.xdc"
+loadConstraints -path "$::DIR_PATH/xdc/PgpTiming.xdc"
 
 # Add IP cores
 loadIpCore -dir "$::DIR_PATH/ip"

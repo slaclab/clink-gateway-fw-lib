@@ -228,6 +228,11 @@ create_generated_clock -name dnaClkInv  [get_pins {U_Core/U_FpgaSystem/U_AxiVers
 
 create_generated_clock -name refClk200 [get_pins {U_Core/U_PGP/U_MMCM/MmcmGen.U_Mmcm/CLKOUT0}]
 create_generated_clock -name axilClk   [get_pins {U_Core/U_PGP/U_MMCM/MmcmGen.U_Mmcm/CLKOUT1}]
+create_generated_clock -name clkout0   [get_pins {U_Core/U_PGP/U_PLL/PllGen.U_Pll/CLKOUT0}]
+create_generated_clock -name clkOutMmcm_2 [get_pins {U_Core/U_PGP/U_MMCM/MmcmGen.U_Mmcm/CLKOUT2}]
+create_generated_clock -name clkOutMmcm_1 [get_pins {U_Core/U_PGP/U_PGPv4/REAL_PGP.GEN_LANE[0].U_Pgp/U_Pgp3Gtx7IpWrapper/U_RX_PLL/PllGen.U_Pll/CLKOUT1}]
+create_generated_clock -name clkOutMmcm_1_1 [get_pins {U_Core/U_PGP/U_PGPv4/REAL_PGP.U_TX_PLL/PllGen.U_Pll/CLKOUT1}]
+create_generated_clock -name clk_I [get_pins {U_Core/U_PGP/U_PGPv4/INT_REFCLK.U_pgpRefClk/ODIV2}]
 
 create_generated_clock -name cbl0Half1Clk1 [get_pins {U_Core/U_CLinkWrapper/U_ClinkTop/U_Cbl0Half1/U_DataShift/U_ClkGen/U_Mmcm/CLKOUT0}]
 create_generated_clock -name cbl0Half1Clk2 [get_pins {U_Core/U_CLinkWrapper/U_ClinkTop/U_Cbl0Half1/U_DataShift/U_ClkGen/U_Mmcm/CLKOUT1}]
@@ -249,6 +254,12 @@ set_clock_groups -asynchronous -group [get_clocks {axilClk}] -group [get_clocks 
 set_clock_groups -asynchronous -group [get_clocks {axilClk}] -group [get_clocks {refClk200}] -group [get_clocks {cbl1Half1Clk0}]
 set_clock_groups -asynchronous -group [get_clocks {axilClk}] -group [get_clocks {refClk200}] -group [get_clocks {cbl1Half1Clk1}]
 set_clock_groups -asynchronous -group [get_clocks {axilClk}] -group [get_clocks {refClk200}] -group [get_clocks {cbl1Half1Clk2}]
+
+set_clock_groups -asynchronous -group [get_clocks {axilClk}] -group [get_clocks {clkout0}]
+set_clock_groups -asynchronous -group [get_clocks {axilClk}] -group [get_clocks {clkOutMmcm_1}]
+set_clock_groups -asynchronous -group [get_clocks {axilClk}] -group [get_clocks {clkOutMmcm_1_1}]
+set_clock_groups -asynchronous -group [get_clocks {clkOutMmcm_2}] -group [get_clocks {clkout0}]
+set_clock_groups -asynchronous -group [get_clocks {clk_I}] -group [get_clocks {clkout0}]
 
 # Clink input clock async to derived clocks (for clock input shift)
 set_clock_groups -asynchronous -group [get_clocks {cbl0Half1Clk0}] -group [get_clocks {cbl0Half1Clk2}]
